@@ -40,3 +40,41 @@
   .hero-photo, .hero-photo img { min-height: 260px; }
   .gallery-tile { min-height: 190px; }
 }
+
+
+
+/* PROPERTY IMAGE DISPLAY FIX */
+
+.hero-photo {
+    width: 100%;
+    min-height: 410px;
+    overflow: hidden;
+}
+
+.hero-photo img {
+    display: block;
+    width: 100%;
+    height: 410px;
+    object-fit: cover;
+    object-position: center;
+}
+
+.gallery-tile {
+    position: relative;
+    overflow: hidden;
+}
+
+.gallery-tile img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+@media (max-width: 700px) {
+    .hero-photo,
+    .hero-photo img {
+        min-height: 260px;
+        height: 260px;
+    }
+}
