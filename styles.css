@@ -164,11 +164,13 @@ h2 { font-size: clamp(30px, 4vw, 44px); color: var(--navy); }
   display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px 16px;
 }
 .facts-grid div { display: flex; flex-direction: column-reverse; gap: 2px; }
+.facts-grid .fact-wide { grid-column: span 2; }
 .facts-grid dt { font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.7); }
 .facts-grid dd { margin: 0; font: 500 30px/1.1 var(--serif); color: var(--gold); }
 .facts-grid dd small { font: 500 15px var(--sans); color: var(--white); }
 @media (min-width: 700px) {
   .facts-grid { grid-template-columns: repeat(5, 1fr); padding-block: 36px; }
+  .facts-grid .fact-wide { grid-column: auto; }
   .facts-grid div + div { border-left: 1px solid rgba(255,255,255,.18); padding-left: 24px; }
 }
 
@@ -194,6 +196,8 @@ h2 { font-size: clamp(30px, 4vw, 44px); color: var(--navy); }
 }
 .tile-btn img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
 .tile-btn:hover img { transform: scale(1.04); }
+@media (prefers-reduced-motion: reduce) { .tile-btn img { transition: none; } .tile-btn:hover img { transform: none; } }
+.lightbox-img { touch-action: pan-y; }
 .tile-label {
   position: absolute; left: 12px; bottom: 12px;
   background: var(--navy); color: var(--white);
@@ -302,7 +306,7 @@ h2 { font-size: clamp(30px, 4vw, 44px); color: var(--navy); }
 .post-byline { margin-top: 20px; font-size: 14px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); }
 .post-figure { margin-top: -80px; margin-bottom: 0; }
 .post-figure img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-bottom: 4px solid var(--gold); }
-.post-body { padding-block: 48px 72px; font-size: 18px; line-height: 1.75; color: #2E3850; }
+.post-body { padding-block: 48px 72px; font-size: 18px; line-height: 1.75; color: var(--ink); }
 .post-body > * + * { margin-top: 20px; }
 .post-lead { font-size: 20px; color: var(--navy); }
 .post-body h2 { margin-top: 48px; font-size: clamp(26px, 3vw, 32px); }
